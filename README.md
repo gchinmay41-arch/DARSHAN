@@ -1,0 +1,40 @@
+# GreenConnect Bengaluru
+
+A student prototype for reporting tree and green-space issues in one Bengaluru campus or neighbourhood. It is not a BBMP or government service, and reports are not sent to any authority.
+
+## Current project state
+
+This ZIP contains a responsive vanilla JavaScript frontend with pages for home, reports, report details, map, resident reports, volunteer workflows, admin screens, and about/contact. The UI and API layer are written to use Supabase. The supplied files do **not** include a Supabase schema/migrations or the `role-login` Edge Function, and the public Supabase URL and anon key are blank. As supplied, persistent data, Google sign-in, volunteer/admin login, and protected actions are unavailable. Do not deploy this as a connected service until the backend has been provisioned and its database permissions have been reviewed.
+
+## Run locally
+
+Serve this directory over HTTP (ES modules do not work from `file://`). For example, with Python installed:
+
+```sh
+python -m http.server 8000
+```
+
+Open `http://localhost:8000`. The site will show a backend-not-connected banner until `config.js` contains the public Supabase URL and anon key. Never put a service-role key or a password secret in frontend config.
+
+## Supabase and Netlify setup status
+
+The connection is not complete yet. Required backend deliverables are a Postgres schema with RLS policies, storage policies for `greenconnect-photos`, and the `role-login` Edge Function with server-side lockout and secret checks. Those files are absent from the supplied ZIP. Configure them before adding credentials or deploying:
+
+1. Create a Supabase project and apply the project schema/migrations and storage policies.
+2. Enable Google under Supabase Authentication providers. In Google Cloud, create an OAuth client, add the Supabase callback URL shown by Supabase, and register the deployed site and local development URLs in Supabase's redirect URL allowlist.
+3. Set Supabase Edge Function secrets named `VOLUNTEER_PASSWORD` and `ADMIN_PASSWORD` using the values supplied in the project brief. Do not put either value in source, build variables, browser config, or Git.
+4. Deploy the `role-login` Edge Function only after its implementation and database-backed IP lockout have been reviewed.
+5. Set Netlify `SUPABASE_URL` and `SUPABASE_ANON_KEY` to the project's public URL and anon key. Add a build step that safely generates `config.js` from those environment variables, or set the public values in `config.js` before deployment. These two values are public; all other keys remain server-side.
+6. Set the OAuth redirect URL to the deployed site URL. Confirm the Supabase and Google redirect allowlists match it.
+7. Test report submission, RLS, acceptance concurrency/limits, role permissions, lockout, and photo metadata removal using separate accounts before opening the site to users.
+
+The setup instructions above are not evidence that the backend is deployed or that the project-brief tests pass. No backend credentials or Supabase project reference were included with the ZIP.
+
+## Current implementation boundaries
+
+- The client includes Supabase Auth, CRUD/RPC calls, image re-encoding, public report browsing, and admin/volunteer UI code.
+- Those calls depend on database tables, RLS, RPCs, storage policies, and an Edge Function that are not part of the ZIP.
+- The Netlify config publishes the project root and applies security headers, but it does not generate Supabase config from environment variables.
+- Google OAuth, persistence, password logins, database-enforced permissions, and the specified end-to-end tests remain unverified until a Supabase project is connected.
+
+

@@ -11,7 +11,7 @@ window.GC_CONFIG = {
   SUPABASE_URL: "https://tpkbgrtanieemeinotgp.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_eKWq24GB-29CKbO7cwvA6Q_v8McqD5E",
   // Enable only after the database schema, RLS policies, and role-login function are deployed.
-  BACKEND_READY: false,
+  BACKEND_READY: true,
   ROLE_LOGIN_URL: "",
   REDIRECT_URL: "",
   CONTACT_TEXT: ""

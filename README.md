@@ -8,15 +8,15 @@ This ZIP contains a responsive vanilla JavaScript frontend with pages for home, 
 
 ## Run locally
 
-On Windows, double-click `run-local.bat` in this folder. It starts a small local server and opens the preview in your browser. Keep its server window open while using the site. This is required because browsers block the app's JavaScript modules when `index.html` is opened directly as a `file://` URL.
+On Windows, double-click `run-local.bat` in this folder. It uses the included zero-dependency Node server and opens the preview in your browser. Keep its server window open while using the site. This is required because browsers block the app's JavaScript modules when `index.html` is opened directly as a `file://` URL.
 
-You can also serve this directory over HTTP yourself. For example, with Python installed:
+You can also serve this directory over HTTP yourself. For example, with Node.js installed:
 
 ```sh
-python -m http.server 8000
+node dev-server.js
 ```
 
-Open `http://localhost:8000`. The site will show a backend-not-ready banner until the required Supabase schema, policies, and Edge Function have been deployed and `BACKEND_READY` is set to `true`. Never put a service-role key or a password secret in frontend config.
+The server opens `http://127.0.0.1:8765`. The site will show a backend-not-ready banner until the required Supabase schema, policies, and Edge Function have been deployed and `BACKEND_READY` is set to `true`. Never put a service-role key or a password secret in frontend config.
 
 ## Supabase and Netlify setup status
 

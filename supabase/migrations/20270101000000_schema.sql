@@ -188,7 +188,7 @@ begin
   new.uploaded_at := now(); new.is_deleted := false;
   perform pg_advisory_xact_lock(hashtext('photo:' || coalesce(new.progress_update_id, new.report_id)::text));
   if (select count(*) from photo_records where report_id = new.report_id and progress_update_id is not distinct from new.progress_update_id)
-      >= case when new.progress_update_id is null then 1 else 4 end then raise exception 'Photo limit reached.'; end if;
+      >= (case when new.progress_update_id is null then 1 else 4 end) then raise exception 'Photo limit reached.'; end if;
   return new;
 end $$;
 create trigger photo_insert before insert on public.photo_records for each row execute function public.tg_photo();

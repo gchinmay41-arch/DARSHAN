@@ -2,7 +2,7 @@
  * GreenConnect Bengaluru — Main App Shell, Hash Router & Modals
  */
 import { escapeHtml } from "./security.js";
-import { isBackendConfigured } from "./supabaseClient.js";
+import { isBackendConfigured, verifyBackend } from "./supabaseClient.js";
 import { initAuth, getAuthState, onAuthChange, signInWithGoogle, loginWithRolePassword, signOutAll } from "./auth.js";
 import { renderHome } from "./views/home.js";
 import { renderReports } from "./views/reports.js";
@@ -257,6 +257,7 @@ document.addEventListener("keydown", (e) => {
 
 // Boot
 async function boot() {
+  await verifyBackend();
   if (!isBackendConfigured()) {
     backendWarning.classList.remove("hidden");
   }

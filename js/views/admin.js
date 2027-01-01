@@ -101,7 +101,9 @@ export async function renderAdmin(container, ctx) {
   for (const r of activeReports) {
     const acc = activeAcceptByReport.get(r.id);
     if (acc) {
-      const refDate = lastUpdateByReport.get(r.id) || acc.accepted_at;
+      const last = lastUpdateByReport.get(r.id);
+      // an earlier holder's update must not count against (or for) the current one
+      const refDate = last && new Date(last) > new Date(acc.accepted_at) ? last : acc.accepted_at;
       const age = daysSince(refDate);
       if (age >= STALE_ACCEPTANCE_DAYS) {
         staleAcceptances.push({ report: r, acc, age });

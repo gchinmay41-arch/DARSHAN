@@ -27,6 +27,24 @@ export function isBackendConfigured() {
   return Boolean(backendReady && url && anonKey && window.supabase && typeof window.supabase.createClient === "function");
 }
 
+/**
+ * BACKEND_READY only permits a check. The app stays disabled unless the live
+ * database and login function both confirm they are set up.
+ */
+export async function verifyBackend() {
+  if (!isBackendConfigured()) return;
+  const { url, anonKey } = getConfig();
+  try {
+    const signal = AbortSignal.timeout(8000);
+    const [db, fn] = await Promise.all([
+      fetch(`${url}/rest/v1/rpc/backend_health`, { method: "POST", headers: { apikey: anonKey, "Content-Type": "application/json" }, body: "{}", signal }),
+      fetch(getRoleLoginEndpoint(), { headers: { apikey: anonKey }, signal }),
+    ]);
+    if (db.ok && (await db.json()) === true && fn.ok) return;
+  } catch { /* unreachable counts as not ready */ }
+  window.GC_CONFIG.BACKEND_READY = false;
+}
+
 export function getRoleLoginEndpoint() {
   const { url, roleLoginUrl } = getConfig();
   if (roleLoginUrl) return roleLoginUrl;
@@ -45,6 +63,7 @@ export function getResidentClient() {
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true,
+        flowType: "pkce", // keeps OAuth data out of the #/ hash router
         storageKey: "gc_resident_auth",
       },
     });

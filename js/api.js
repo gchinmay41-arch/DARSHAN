@@ -441,6 +441,13 @@ export async function adminRestoreReport(reportId) {
 export async function adminPermanentDeleteReport(reportId) {
   requireBackend();
   const client = getRoleClient();
+  // Remove the image files first: deleting database rows does not delete Storage objects.
+  const photos = await client.from("photo_records").select("storage_path").eq("report_id", reportId);
+  if (photos.error) throw new Error(photos.error.message);
+  if (photos.data.length) {
+    const removed = await client.storage.from(PHOTO_BUCKET).remove(photos.data.map((p) => p.storage_path));
+    if (removed.error) throw new Error(removed.error.message);
+  }
   const { error } = await client.rpc("admin_permanent_delete_report", { p_report_id: reportId });
   if (error) throw new Error(error.message);
 }

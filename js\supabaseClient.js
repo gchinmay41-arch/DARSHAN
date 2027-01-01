@@ -23,7 +23,8 @@ export function getConfig() {
 
 export function isBackendConfigured() {
   const { url, anonKey } = getConfig();
-  return Boolean(url && anonKey && window.supabase && typeof window.supabase.createClient === "function");
+  const backendReady = window.GC_CONFIG?.BACKEND_READY === true;
+  return Boolean(backendReady && url && anonKey && window.supabase && typeof window.supabase.createClient === "function");
 }
 
 export function getRoleLoginEndpoint() {

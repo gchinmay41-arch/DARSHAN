@@ -7,6 +7,8 @@
 window.GC_CONFIG = {
   SUPABASE_URL: "",
   SUPABASE_ANON_KEY: "",
+  // Set true only after the database schema, RLS policies, and role-login function are deployed.
+  BACKEND_READY: false,
   // Optional override if your Edge Function URL differs from standard Supabase URL:
   ROLE_LOGIN_URL: "",
   // Optional site URL used for Google OAuth redirectTo (leave blank to use window.location.origin + pathname):

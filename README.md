@@ -4,7 +4,7 @@ A student prototype for reporting tree and green-space issues in one Bengaluru c
 
 ## Current project state
 
-This ZIP contains a responsive vanilla JavaScript frontend with pages for home, reports, report details, map, resident reports, volunteer workflows, admin screens, and about/contact. The UI and API layer are written to use Supabase. The supplied files do **not** include a Supabase schema/migrations or the `role-login` Edge Function, and the public Supabase URL and anon key are blank. As supplied, persistent data, Google sign-in, volunteer/admin login, and protected actions are unavailable. Do not deploy this as a connected service until the backend has been provisioned and its database permissions have been reviewed.
+This ZIP contains a responsive vanilla JavaScript frontend with pages for home, reports, report details, map, resident reports, volunteer workflows, admin screens, and about/contact. The UI and API layer are written to use Supabase. The supplied files do **not** include a Supabase schema/migrations or the `role-login` Edge Function. The project URL is configured, but the public anon key is not available yet. As supplied, persistent data, Google sign-in, volunteer/admin login, and protected actions are unavailable. Do not deploy this as a connected service until the backend has been provisioned and its database permissions have been reviewed.
 
 ## Run locally
 
@@ -14,7 +14,7 @@ Serve this directory over HTTP (ES modules do not work from `file://`). For exam
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000`. The site will show a backend-not-connected banner until `config.js` contains the public Supabase URL and anon key. Never put a service-role key or a password secret in frontend config.
+Open `http://localhost:8000`. The site will show a backend-not-connected banner until `config.js` contains the public Supabase anon key. Never put a service-role key or a password secret in frontend config.
 
 ## Supabase and Netlify setup status
 
@@ -28,7 +28,7 @@ The connection is not complete yet. Required backend deliverables are a Postgres
 6. Set the OAuth redirect URL to the deployed site URL. Confirm the Supabase and Google redirect allowlists match it.
 7. Test report submission, RLS, acceptance concurrency/limits, role permissions, lockout, and photo metadata removal using separate accounts before opening the site to users.
 
-The setup instructions above are not evidence that the backend is deployed or that the project-brief tests pass. No backend credentials or Supabase project reference were included with the ZIP.
+The project reference was supplied, but no anon key or backend deployment evidence was supplied. The setup instructions above are not evidence that the backend is deployed or that the project-brief tests pass.
 
 ## Current implementation boundaries
 
@@ -36,5 +36,4 @@ The setup instructions above are not evidence that the backend is deployed or th
 - Those calls depend on database tables, RLS, RPCs, storage policies, and an Edge Function that are not part of the ZIP.
 - The Netlify config publishes the project root and applies security headers, but it does not generate Supabase config from environment variables.
 - Google OAuth, persistence, password logins, database-enforced permissions, and the specified end-to-end tests remain unverified until a Supabase project is connected.
-
 

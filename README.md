@@ -8,7 +8,9 @@ This ZIP contains a responsive vanilla JavaScript frontend with pages for home, 
 
 ## Run locally
 
-Serve this directory over HTTP (ES modules do not work from `file://`). For example, with Python installed:
+On Windows, double-click `run-local.bat` in this folder. It starts a small local server and opens the preview in your browser. Keep its server window open while using the site. This is required because browsers block the app's JavaScript modules when `index.html` is opened directly as a `file://` URL.
+
+You can also serve this directory over HTTP yourself. For example, with Python installed:
 
 ```sh
 python -m http.server 8000
@@ -36,4 +38,5 @@ The dashboard provided the project URL and public publishable key, which are pre
 - Those calls depend on database tables, RLS, RPCs, storage policies, and an Edge Function that are not part of the ZIP.
 - The Netlify config publishes the project root and applies security headers, but it does not generate Supabase config from environment variables.
 - Google OAuth, persistence, password logins, database-enforced permissions, and the specified end-to-end tests remain unverified until a Supabase project is connected.
+
 

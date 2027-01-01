@@ -1,0 +1,4 @@
+project_id = "tpkbgrtanieemeinotgp"
+
+[functions.role-login]
+verify_jwt = false   # publishable keys are not JWTs; the function checks credentials itself

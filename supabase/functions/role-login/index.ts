@@ -6,7 +6,7 @@ const serverKey = () => {
   try { const k = JSON.parse(env("SUPABASE_SECRET_KEYS")).default; if (k) return k; } catch { /* legacy project */ }
   return env("SUPABASE_SERVICE_ROLE_KEY");
 };
-const origins = ["https://darshan-kyn4.netlify.app", "http://127.0.0.1:8765", "http://localhost:8765"];
+const origins = ["https://darshan-coral-two.vercel.app", "https://darshan-kyn4.netlify.app", "http://127.0.0.1:8765", "http://localhost:8765"];
 
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin") ?? "";

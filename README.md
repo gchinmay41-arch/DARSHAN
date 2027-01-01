@@ -32,6 +32,10 @@ The connection is not complete yet. Required backend deliverables are a Postgres
 
 The dashboard provided the project URL and public publishable key, which are present in `config.js`. The setup instructions above are not evidence that the backend is deployed or that the project-brief tests pass.
 
+## Make the Netlify site reachable by other people
+
+The current Netlify preview is marked **private**. Anyone outside your Netlify account may be unable to open it even though the production URL exists. In Netlify, open the site's **Manage** settings and change site access/visibility to **Public** (the exact menu label can vary). Confirm the change, then share `https://darshan-kyn4.netlify.app/`. If you keep the site private, other people will need the access Netlify requires for private sites. Making the site public only changes who can view the frontend; it does not complete Supabase or enable report submission.
+
 ## Current implementation boundaries
 
 - The client includes Supabase Auth, CRUD/RPC calls, image re-encoding, public report browsing, and admin/volunteer UI code.
